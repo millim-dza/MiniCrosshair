@@ -6,6 +6,7 @@
 内存占用约 35 MB。用来给没有准星或准星不明显的游戏、瞄准练习加一个固定在屏幕上的准星。
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![build](https://github.com/millim-dza/MiniCrosshair/actions/workflows/build.yml/badge.svg)](https://github.com/millim-dza/MiniCrosshair/actions/workflows/build.yml)
 [![Platform](https://img.shields.io/badge/platform-Windows%207%20%7C%208%20%7C%2010%20%7C%2011-informational)](#系统要求)
 [![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.6%2B-512BD4)](#系统要求)
 [![Latest release](https://img.shields.io/github/v/release/millim-dza/MiniCrosshair)](https://github.com/millim-dza/MiniCrosshair/releases)

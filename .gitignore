@@ -4,7 +4,6 @@ MiniCrosshair.exe
 *.mdb
 *.obj
 *.ilk
-*.user
 
 # IDE / editor
 .vs/

@@ -7,6 +7,7 @@ application with **zero third-party dependencies**. No installer, no background 
 traffic, about 35 MB of RAM. Double-click and go.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![build](https://github.com/millim-dza/MiniCrosshair/actions/workflows/build.yml/badge.svg)](https://github.com/millim-dza/MiniCrosshair/actions/workflows/build.yml)
 [![Platform](https://img.shields.io/badge/platform-Windows%207%20%7C%208%20%7C%2010%20%7C%2011-informational)](#requirements)
 [![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.6%2B-512BD4)](#requirements)
 [![Latest release](https://img.shields.io/github/v/release/millim-dza/MiniCrosshair)](https://github.com/millim-dza/MiniCrosshair/releases)
