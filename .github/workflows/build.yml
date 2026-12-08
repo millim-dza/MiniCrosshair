@@ -1,0 +1,50 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (Windows)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build with the .NET Framework compiler
+        shell: pwsh
+        run: |
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          if (-not (Test-Path $csc)) {
+            Write-Error "C# compiler not found at $csc"
+            exit 1
+          }
+          & $csc /nologo /target:winexe /optimize+ /codepage:65001 `
+              /win32icon:app.ico /win32manifest:app.manifest `
+              /out:MiniCrosshair.exe `
+              /r:System.dll /r:System.Core.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll `
+              Crosshair.cs
+          if ($LASTEXITCODE -ne 0) { Write-Error "Build failed"; exit 1 }
+          Get-Item MiniCrosshair.exe | Select-Object Name, Length
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MiniCrosshair
+          path: MiniCrosshair.exe
+          if-no-files-found: error
+
+      - name: Attach executable to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: MiniCrosshair.exe
+          generate_release_notes: true
