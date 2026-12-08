@@ -1,0 +1,22 @@
+# Build output
+MiniCrosshair.exe
+*.pdb
+*.mdb
+*.obj
+*.ilk
+*.user
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Logs / local settings
+*.log
